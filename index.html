@@ -296,11 +296,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .intro .role{font-size:26px;color:var(--ink);font-weight:500;margin:0 0 10px;letter-spacing:-.01em}
 .lead{font-size:16px;color:var(--ink-2);line-height:1.6;margin:0 0 22px}
 .lead b{color:var(--ink);font-weight:600}
-.btn.hire{position:relative}
-.btn.hire::after{content:"";position:absolute;inset:-5px;border-radius:999px;border:2px solid var(--accent);opacity:0;animation:ringout 2.2s infinite;pointer-events:none}
-@keyframes ringout{0%{opacity:.85;transform:scale(.96)}100%{opacity:0;transform:scale(1.22)}}
-.btn.hire .ms{animation:wiggle 2.2s infinite}
-@keyframes wiggle{0%,60%,100%{transform:none}65%,75%,85%{transform:rotate(-14deg)}70%,80%{transform:rotate(14deg)}}
 .lnk{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:var(--page-2);text-decoration:none;transition:.15s;color:var(--ink)}
 .lnk:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
 .lnk .ms{font-size:20px}
@@ -315,8 +310,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 @keyframes flyin{0%{transform:translateY(140px) rotateX(32deg) rotateY(-38deg) rotateZ(9deg) scale(.78);opacity:0}100%{transform:none;opacity:1}}
 .glare{position:absolute;inset:0;border-radius:56px;pointer-events:none;z-index:95;background:radial-gradient(circle at var(--gx,25%) var(--gy,12%),rgba(255,255,255,.13),transparent 42%)}
 .floor{position:absolute;left:12%;right:12%;bottom:-34px;height:44px;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%);filter:blur(10px);pointer-events:none}
-.device.ringing{animation:buzz .55s infinite}
-@keyframes buzz{0%,100%{transform:none}10%,30%,50%{transform:translateX(-3px) rotate(-.7deg)}20%,40%{transform:translateX(3px) rotate(.7deg)}}
 #wallfx{position:absolute;inset:0;width:100%;height:100%}
 .status{cursor:pointer}
 
@@ -356,37 +349,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 #shade .notif{margin-bottom:8px;animation:none;cursor:pointer}
 .sh-handle{width:36px;height:4px;border-radius:4px;background:var(--m-outline);margin:10px auto 0;cursor:pointer}
 #dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:89;transition:opacity .1s}
-
-/* call */
-#call{z-index:52;background:radial-gradient(120% 60% at 50% 0%,#145c38 0%,#08160e 55%,#000 100%);display:flex;flex-direction:column;align-items:center;padding:64px 22px 64px;text-align:center}
-#call.hidden{transform:translateY(-100%)}
-.c-sub{font-size:12.5px;color:#9cf7bb;letter-spacing:.08em;font-weight:600;font-variant-numeric:tabular-nums}
-.c-name{font-size:32px;font-weight:450;margin:10px 0 4px;color:#fff}
-.c-num{font-size:13.5px;color:#bfc9bf}
-.c-av{margin:34px 0 0;position:relative;width:120px;height:120px;flex-shrink:0}
-.c-av .avatar{width:120px;height:120px;font-size:38px;position:relative;z-index:1}
-.c-av::before,.c-av::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(127,219,160,.55);animation:cring 2s infinite}
-.c-av::after{animation-delay:1s}
-@keyframes cring{to{transform:scale(1.9);opacity:0}}
-#call.live .c-av{width:84px;height:84px;margin-top:22px}
-#call.live .c-av .avatar{width:84px;height:84px;font-size:28px}
-#call.live .c-av::before,#call.live .c-av::after{animation-duration:2.6s;border-color:rgba(127,219,160,.3)}
-.captions{margin-top:22px;min-height:132px;width:100%;font-size:17px;line-height:1.5;color:#effaf1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
-.captions .ln{animation:capin .45s both}
-@keyframes capin{from{opacity:0;transform:translateY(10px);filter:blur(4px)}}
-.cap-hint{font-size:11.5px;color:#7f9a87;margin-top:6px}
-.c-actions{margin-top:auto;display:flex;justify-content:space-around;width:100%}
-.c-btn{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;color:#dfe9e1}
-.c-btn span.b{width:68px;height:68px;border-radius:50%;display:grid;place-items:center}
-.c-btn .ms{font-size:30px}
-.c-btn.dec span.b,.c-btn.end span.b{background:#e5484d;color:#fff}
-.c-btn.acc span.b{background:#3ddc84;color:#04210f;animation:nudge 1.1s infinite}
-@keyframes nudge{0%,100%{transform:none}50%{transform:translateY(-9px)}}
-.live-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;margin:auto 0 22px}
-.lg{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;color:#cfe0d4;text-decoration:none}
-.lg span.b{width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;transition:.2s}
-.lg.on span.b{background:#cfeedb;color:#0b3a1f}
-.cbtn-li{margin-top:12px;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;background:#3ddc84;color:#04210f;font-weight:600;font-size:14px;text-decoration:none;animation:capin .45s both}
 
 /* live caption (tour) */
 .livecap{position:absolute;left:12px;right:12px;bottom:60px;z-index:80;background:rgba(0,0,0,.88);color:#fff;border-radius:18px;padding:11px 14px;font-size:14px;line-height:1.45;display:flex;gap:10px;opacity:0;transform:translateY(12px);transition:.3s;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.4)}
@@ -428,7 +390,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
       <div class="kpi"><b data-to="1" data-suf="st">0</b><span>place · SIH '25</span></div>
     </div>
     <div class="cta">
-      <button class="btn fill hire" id="hireBtn"><span class="ms">call</span>Hire Akilesh</button>
       <button class="btn" id="tourBtn"><span class="ms" id="tourIc">play_circle</span><span id="tourLbl">Play 30-sec tour</span></button>
       <a class="lnk" href="https://github.com/Akilesh-GA" target="_blank" rel="noopener" title="GitHub · Akilesh-GA" aria-label="GitHub"><span class="ms">code</span></a>
       <a class="lnk" href="https://in.linkedin.com/in/akilesh-ga" target="_blank" rel="noopener" title="LinkedIn · akilesh-ga" aria-label="LinkedIn"><span class="ms">work</span></a>
@@ -503,7 +464,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
         </nav>
         <div class="sh-scrim" id="shScrim"></div>
         <div id="shade" aria-label="Quick settings"></div>
-        <div class="layer hidden" id="call" aria-live="polite"></div>
         <div class="livecap" id="livecap"><span class="ms">closed_caption</span><span class="t"></span></div>
         <div class="touch" id="touch"></div>
         <div id="dim"></div>
@@ -689,7 +649,6 @@ const RENDER = {
   contact(){ return bar('') + `<div class="scroll">
     <div class="contact-hero">${avatar()}<h2>Akilesh G A</h2><p>Android Developer · Tiruppur, India</p></div>
     <div class="qa">
-      <a href="#" data-pitch><span class="b"><span class="ms">call</span></span>Call</a>
       <a href="${LINKS.linkedin}" target="_blank" rel="noopener"><span class="b"><span class="ms">chat</span></span>Message</a>
       <a href="${LINKS.github}" target="_blank" rel="noopener"><span class="b"><span class="ms">code</span></span>GitHub</a>
       <a href="${LINKS.leetcode}" target="_blank" rel="noopener"><span class="b"><span class="ms">bolt</span></span>LeetCode</a>
@@ -707,17 +666,14 @@ const RENDER = {
 /* ================= NAV STATE ================= */
 let state = 'boot', current = null; const recent = [];
 
-let autoCalled = false, touring = false, callState = null;
+let touring = false;
 function unlock(){
   if (state!=='lock') return;
   state='home'; $('#lock').classList.add('hidden'); $('#home').classList.remove('hidden');
   log('I','KeyguardService','unlocked · fingerprint OK'); log('D','Launcher','home screen ready · '+APPS.length+' apps');
-  if (!autoCalled){ autoCalled = true;
-    setTimeout(()=>{ if (state==='home' && !touring && !callState && !$('#shade').classList.contains('on')) incomingCall(); }, 6500);
-  }
 }
 function openApp(id, opts={}){
-  const meta = APPS.find(a=>a.id===id); if(!meta || callState || state==='boot') return;
+  const meta = APPS.find(a=>a.id===id); if(!meta || state==='boot') return;
   if (state==='lock') unlock();
   closeSheet(); closeShade();
   current = id; state='app';
@@ -737,7 +693,6 @@ function openApp(id, opts={}){
   afterRender(id, opts);
 }
 function goHome(){
-  if (callState) { toast('Finish the call first 😄'); return; }
   closeSheet(); closeShade();
   $('#app').classList.add('hidden'); $('#recents').classList.add('hidden');
   screen.classList.remove('app-open');
@@ -747,14 +702,12 @@ function goHome(){
 }
 function back(){
   if ($('#shade').classList.contains('on')){ closeShade(); return; }
-  if (callState==='ring'){ endCall('decline'); return; }
-  if (callState){ toast('Tap the red button to end the call'); return; }
   if ($('#sheet').classList.contains('on')){ closeSheet(); return; }
   if (state==='app' || state==='recents'){ goHome(); return; }
   if (state==='home'){ toast('You\'re already home 🏠'); }
 }
 function showRecents(){
-  if (callState || state==='boot') return;
+  if (state==='boot') return;
   if (state==='lock'){ unlock(); return; }
   closeShade();
   closeSheet(); state='recents'; screen.classList.remove('app-open'); $('#app').classList.add('hidden');
@@ -820,15 +773,11 @@ function afterRender(id, opts){
 /* ================= EVENTS ================= */
 screen.addEventListener('click', e=>{
   if (e.target.closest('[data-stop]')) { log('I','ActivityManager','START browser intent'); return; }
-  const cb = e.target.closest('[data-call]');
-  if (cb){ e.preventDefault(); callAction(cb.dataset.call, cb); return; }
   const tl = e.target.closest('[data-tile]');
   if (tl){ tileAction(tl); return; }
   if (e.target.closest('.sh-handle')){ closeShade(); return; }
   const o = e.target.closest('[data-open]');
   if (o){ e.preventDefault(); openApp(o.dataset.open, {focus:!!o.dataset.focus, from:o}); return; }
-  const pc = e.target.closest('[data-pitch]');
-  if (pc){ e.preventDefault(); outgoingCall(); return; }
   const h = e.target.closest('[data-href]');
   if (h){ const d=DOCK[+h.dataset.href]; ext(d.href, d.name); return; }
   if (e.target.closest('[data-back]')){ back(); return; }
@@ -976,14 +925,14 @@ screen.addEventListener('pointerdown', e => {
   if (touring && e.isTrusted) stopTour();
   const [x,y] = toLocal(e.clientX, e.clientY); ripple(x, y); touch.classList.add('press');
   if (!fine && navigator.vibrate) { try { navigator.vibrate(6); } catch(_){} }
-  pullY = (y < 120 && state === 'home' && !callState) ? y : null;
+  pullY = (y < 120 && state === 'home') ? y : null;
 });
 screen.addEventListener('pointermove', e => { if (pullY === null) return; const [,y] = toLocal(e.clientX, e.clientY); if (y - pullY > 45){ openShade(); pullY = null; } });
 addEventListener('pointerup', () => { touch.classList.remove('press'); pullY = null; });
 
 /* --- quick settings shade --- */
 const TILES = [
-  ['work','Open to work','Android · Flutter · Backend','hot','hire'],
+  ['work','Open to work','Android · Flutter · Backend','hot'],
   ['coffee','Java','Oracle certified','on'],
   ['android','Kotlin','Platform channels','on'],
   ['flutter_dash','Flutter','Intern @ PunchBiz','on'],
@@ -993,14 +942,14 @@ const TILES = [
   ['location_on','Tiruppur','Tamil Nadu, IN','on']
 ];
 $('#shade').innerHTML = `<div class="sh-top"><b id="shTime"></b><span id="shDate"></span></div>
-  <div class="tiles">${TILES.map(t=>`<button class="tile ${t[3]}" data-tile="${t[4]||''}" data-name="${t[1]}"><span class="ms">${t[0]}</span><div><b>${t[1]}</b><small>${t[2]}</small></div></button>`).join('')}</div>
+  <div class="tiles">${TILES.map(t=>`<button class="tile ${t[3]}" data-tile data-name="${t[1]}"><span class="ms">${t[0]}</span><div><b>${t[1]}</b><small>${t[2]}</small></div></button>`).join('')}</div>
   <div class="bright"><span class="ms o">brightness_low</span><input type="range" min="30" max="100" value="100" id="bright" aria-label="Brightness"><span class="ms">brightness_high</span></div>
   <div class="sec" style="margin:14px 6px 8px">Notifications</div>
   ${$('.lk-notifs').innerHTML}
   <div class="sh-handle" role="button" aria-label="Close quick settings"></div>`;
 $('#bright').addEventListener('input', e => { $('#dim').style.opacity = ((100 - e.target.value) / 100 * .8).toFixed(2); });
 function openShade(){
-  if (state === 'boot' || callState) return;
+  if (state === 'boot') return;
   closeSheet();
   $('#shTime').textContent = $('#sbTime').textContent;
   $('#shDate').textContent = new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
@@ -1011,106 +960,9 @@ function closeShade(){ $('#shade').classList.remove('on'); $('#shScrim').classLi
 $('#statusbar').addEventListener('click', e => { e.stopPropagation(); $('#shade').classList.contains('on') ? closeShade() : openShade(); });
 $('#shScrim').addEventListener('click', closeShade);
 function tileAction(tl){
-  if (tl.dataset.tile === 'hire'){ closeShade(); setTimeout(incomingCall, 350); return; }
   tl.classList.remove('on'); toast(`Can't turn off ${tl.dataset.name}. It's a core skill 😄`);
   log('W','QSTile', tl.dataset.name + ' → refused to disable');
   setTimeout(() => tl.classList.add('on'), 700);
-}
-
-/* --- the call --- */
-const PITCH = [
-  "Hi! I'm Akilesh, an Android developer from Tiruppur, Tamil Nadu.",
-  "I build native Android apps in Java and Kotlin, and cross-platform apps in Flutter.",
-  "I write the backend too: Spring Boot REST APIs with Spring Security, JPA and MySQL, plus Firebase.",
-  "I've done two internships: Flutter at PunchBiz, then Android with Spring Boot at Sparkout Tech.",
-  "My team won Domain 1st Place at the SIH 2025 internal round with a NIST 800-88 data wiper.",
-  "I've solved 459 LeetCode problems, and I'm an Oracle Certified Java Foundations Associate.",
-  "If you're hiring for Android, Flutter or backend roles, I'd love to talk."
-];
-let ringTO, capTO, secT, secs = 0, lineIdx = 0, lineTok = 0, speaker = false;
-const fmt = s => String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0');
-function callUI(mode){
-  const c = $('#call');
-  const head = mode === 'live' ? `<div class="c-sub" id="cTimer">00:00</div>` : `<div class="c-sub">${mode === 'out' ? 'CALLING…' : 'INCOMING CALL'}</div>`;
-  const sub = mode === 'live' ? 'Android Developer · Tiruppur' : 'Android Developer · calling about your open role';
-  let body = '';
-  if (mode === 'ring') body = `<div class="c-actions"><button class="c-btn dec" data-call="decline"><span class="b"><span class="ms">call_end</span></span>Decline</button><button class="c-btn acc" data-call="answer"><span class="b"><span class="ms">call</span></span>Answer</button></div>`;
-  else if (mode === 'out') body = `<div class="c-actions"><button class="c-btn end" data-call="end"><span class="b"><span class="ms">call_end</span></span></button></div>`;
-  else body = `<div class="captions" id="caps"></div>
-    <div class="live-grid">
-      <button class="lg" data-call="mute"><span class="b"><span class="ms">mic_off</span></span>Mute</button>
-      <button class="lg ${speaker?'on':''}" data-call="speaker"><span class="b"><span class="ms">volume_up</span></span>Speaker</button>
-      <a class="lg" href="${LINKS.linkedin}" target="_blank" rel="noopener"><span class="b"><span class="ms">person_add</span></span>LinkedIn</a>
-    </div>
-    <div class="c-actions"><button class="c-btn end" data-call="end"><span class="b"><span class="ms">call_end</span></span></button></div>`;
-  c.innerHTML = `${head}<div class="c-name">Akilesh G A</div><div class="c-num">${sub}</div><div class="c-av">${avatar()}</div>${body}`;
-  c.classList.toggle('live', mode === 'live');
-}
-function showCall(){ closeSheet(); closeShade(); $('#livecap').classList.remove('on'); $('#call').classList.remove('hidden'); screen.classList.remove('app-open'); }
-function incomingCall(){
-  if (callState || state === 'boot') return;
-  callState = 'ring'; callUI('ring'); showCall();
-  $('#device').classList.add('ringing');
-  try { if (navigator.vibrate && navigator.userActivation && navigator.userActivation.hasBeenActive) navigator.vibrate([400,200,400,200,400]); } catch(_){}
-  log('I','Telecom','☎ incoming call · Akilesh G A');
-  clearTimeout(ringTO); ringTO = setTimeout(() => { if (callState === 'ring') endCall('missed'); }, 25000);
-}
-function outgoingCall(){
-  if (callState) return;
-  callState = 'out'; callUI('out'); showCall();
-  log('I','Telecom','dialing Akilesh G A…');
-  setTimeout(() => { if (callState === 'out') answerCall(); }, 1700);
-}
-function answerCall(){
-  clearTimeout(ringTO);
-  callState = 'live'; $('#device').classList.remove('ringing'); callUI('live');
-  lineIdx = 0; secs = 0; clearInterval(secT);
-  secT = setInterval(() => { secs++; const el = $('#cTimer'); if (el) el.textContent = fmt(secs); }, 1000);
-  log('I','Telecom','call connected · live captions on');
-  nextLine();
-}
-function nextLine(){
-  if (callState !== 'live') return;
-  const caps = $('#caps'); const tok = ++lineTok;
-  if (lineIdx >= PITCH.length){
-    caps.innerHTML = `<div class="ln">Let's connect 👇</div><a class="cbtn-li" href="${LINKS.linkedin}" target="_blank" rel="noopener"><span class="ms">person_add</span>Connect on LinkedIn</a>`;
-    return;
-  }
-  const line = PITCH[lineIdx++];
-  caps.innerHTML = `<div class="ln">${line}</div>${!speaker && lineIdx === 1 ? '<div class="cap-hint">Tap Speaker to hear it 🔊</div>' : ''}`;
-  log('V','LiveCaption', line.slice(0, 60) + (line.length > 60 ? '…' : ''));
-  if (speaker && 'speechSynthesis' in window){
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(line); u.rate = 1.03; u.pitch = 1; u.lang = 'en-IN';
-    const v = speechSynthesis.getVoices().find(v => /en-IN/i.test(v.lang)) || speechSynthesis.getVoices().find(v => /^en/i.test(v.lang));
-    if (v) u.voice = v;
-    u.onend = () => { if (tok === lineTok) capTO = setTimeout(nextLine, 350); };
-    speechSynthesis.speak(u);
-  } else capTO = setTimeout(nextLine, 1100 + line.length * 45);
-}
-function endCall(reason){
-  clearTimeout(ringTO); clearTimeout(capTO); clearInterval(secT); lineTok++;
-  if ('speechSynthesis' in window) speechSynthesis.cancel();
-  $('#device').classList.remove('ringing'); $('#call').classList.add('hidden');
-  const was = callState; callState = null;
-  if (state === 'app') screen.classList.add('app-open');
-  if (reason === 'decline') toast('Call declined. Call him back from the Contact app 📇');
-  else if (reason === 'missed') toast('Missed call from Akilesh G A');
-  else toast('Call ended · ' + fmt(secs));
-  log('I','Telecom', `call ${reason === 'end' ? 'ended · ' + fmt(secs) : reason} (${was})`);
-}
-function callAction(a, btn){
-  if (a === 'answer') answerCall();
-  else if (a === 'decline') endCall('decline');
-  else if (a === 'end') endCall('end');
-  else if (a === 'mute'){ btn.classList.toggle('on'); toast(btn.classList.contains('on') ? "You're muted. Akilesh is still talking 😄" : 'Unmuted'); }
-  else if (a === 'speaker'){
-    if (!('speechSynthesis' in window)){ toast('Speaker not supported in this browser'); return; }
-    speaker = !speaker; btn.classList.toggle('on', speaker);
-    clearTimeout(capTO); lineTok++; speechSynthesis.cancel();
-    lineIdx = Math.max(0, lineIdx - 1); nextLine();
-    log('D','Audio', 'speaker ' + (speaker ? 'on' : 'off'));
-  }
 }
 
 /* --- guided tour --- */
@@ -1131,7 +983,6 @@ function stopTour(){
 }
 async function tour(){
   if (touring){ stopTour(); return; }
-  if (callState) endCall('end');
   touring = true; const tok = ++tourTok;
   $('#tourIc').textContent = 'stop_circle'; $('#tourLbl').textContent = 'Stop tour';
   const sleep = ms => new Promise((res, rej) => setTimeout(() => (touring && tok === tourTok) ? res() : rej('stop'), ms));
@@ -1156,13 +1007,10 @@ async function tour(){
     cap('Two internships so far: Flutter at PunchBiz, then Android with Spring Boot at Sparkout Tech.');
     await tapAt(icon('experience'), sleep); openApp('experience', {from: icon('experience')}); await sleep(4000);
     await fromHome();
-    cap("One more thing… he's calling you. 📞");
-    await sleep(1600);
-    stopTour(); incomingCall();
+    stopTour();
   } catch(_) { /* stopped */ }
 }
 $('#tourBtn').addEventListener('click', tour);
-$('#hireBtn').addEventListener('click', () => { if (state === 'boot') return; stopTour(); if (callState === 'ring') return; incomingCall(); });
 
 /* --- adb console --- */
 const adbIn = $('#adbIn');
@@ -1175,17 +1023,15 @@ adbIn.addEventListener('keydown', e => {
   const out = (m, l='V') => log(l, 'adb', m);
   const ready = () => { if (state === 'boot'){ out('device still booting…','W'); return false; } return true; };
   switch (cmd){
-    case 'help': out('ls · open &lt;app&gt; · home · back · unlock · shade · tour · call · whoami · stats · repos · github · linkedin · leetcode · clear','I'); break;
+    case 'help': out('ls · open &lt;app&gt; · home · back · unlock · shade · tour · whoami · stats · repos · github · linkedin · leetcode · clear','I'); break;
     case 'ls': out(APPS.map(a => a.id).join('  ')); break;
     case 'open': { const a = APPS.find(x => x.id === arg || x.name.toLowerCase() === arg || x.id.startsWith(arg));
-      if (!arg || !a) out(`no such app '${esc(arg)}'. Try 'ls'.`,'W'); else if (ready()){ if (callState) endCall('end'); stopTour(); openApp(a.id); } break; }
+      if (!arg || !a) out(`no such app '${esc(arg)}'. Try 'ls'.`,'W'); else if (ready()){ stopTour(); openApp(a.id); } break; }
     case 'home': if (ready()){ stopTour(); goHome(); } break;
     case 'back': back(); break;
     case 'unlock': if (ready()) unlock(); break;
     case 'shade': if (ready()) openShade(); break;
     case 'tour': tour(); break;
-    case 'call': case 'hire': if (ready()){ stopTour(); incomingCall(); } break;
-    case 'sudo': if (arg === 'hire akilesh'){ out('[sudo] permission granted ✅','I'); if (ready()){ stopTour(); incomingCall(); } } else out('nice try 😄','W'); break;
     case 'whoami': out('Akilesh G A · Android Developer · Tiruppur, IN','I'); break;
     case 'stats': out('leetcode solved=459 (E311/M132/H16) rating=1480 maxStreak=115 badges=7','I'); break;
     case 'repos': out(repos.slice(0, 8).map(r => r.n).join(', ') + ' … (37 total)'); break;
